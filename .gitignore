@@ -14,3 +14,8 @@ __Previews/
 *.FCStd1
 .~lock*
 ~$*
+# KiCad local/generated
+*-backups/
+fp-info-cache
+*.lck
+*.kicad_prl

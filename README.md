@@ -31,7 +31,7 @@ The shipped controller does **not** use the RTL — see [design decision 1](#key
                   └────────────────────────────────────────────────────────────────────────┘
 ```
 
-### Modules (`unit/`)
+### Modules (`RTL/unit/`)
 
 | Module | Function |
 |---|---|
@@ -75,7 +75,7 @@ The two spare bits are reserved for L3/R3 or a trackpad-error flag.
 
 ### Verification
 
-Five self-checking testbenches in `testBenches/`, 47 checks total:
+Five self-checking testbenches in `RTL/testBenches/`, 47 checks total:
 
 | Testbench | Level | Checks | What it verifies |
 |---|---|---|---|
@@ -85,7 +85,7 @@ Five self-checking testbenches in `testBenches/`, 47 checks total:
 | `i2c_master_tb` | unit | 3 | Full register-read transaction against an I2C target model (with bus pull-up): received byte, one-cycle `rx_valid`, bus released after STOP |
 | `core_boot_tb` | integration | 13 | Whole pipeline from button pins to UART output: bounce filtering, every byte of a decoded packet, I2C clock activity on both buses, return to idle, second packet on schedule |
 
-Every testbench uses a shared scoreboard (`testBenches/tb_checks.svh`):
+Every testbench uses a shared scoreboard (`RTL/testBenches/tb_checks.svh`):
 
 - each check is counted and printed as PASS/FAIL;
 - comparisons use `===`, so an X or Z value can never pass;
@@ -95,8 +95,8 @@ Every testbench uses a shared scoreboard (`testBenches/tb_checks.svh`):
 **Run all tests** (requires [Icarus Verilog](https://steveicarus.github.io/iverilog/) 12+):
 
 ```bash
-./run_tests.sh              # all five
-./run_tests.sh uart_tx      # a single testbench
+RTL/run_tests.sh              # all five
+RTL/run_tests.sh uart_tx      # a single testbench
 ```
 
 ```
@@ -107,11 +107,11 @@ Every testbench uses a shared scoreboard (`testBenches/tb_checks.svh`):
 ALL 5 TESTBENCHES PASSED
 ```
 
-Waveforms (`*.vcd`) are written to the repo root and can be opened with GTKWave.
+Waveforms (`*.vcd`) are written to `RTL/` and can be opened with GTKWave.
 
 ### Lint
 
-`.svlint.toml` configures [svlint](https://github.com/dalance/svlint) (used by the `svls` language server) with the `designintent` rule set, minus a few style-only rules. The RTL has also been reviewed with `verilator --lint-only -Wall` (remaining warnings are width-extension notes on constants).
+`RTL/.svlint.toml` configures [svlint](https://github.com/dalance/svlint) (used by the `svls` language server) with the `designintent` rule set, minus a few style-only rules. The RTL has also been reviewed with `verilator --lint-only -Wall` (remaining warnings are width-extension notes on constants).
 
 ### Known limitations
 
@@ -123,7 +123,7 @@ Waveforms (`*.vcd`) are written to the repo root and can be opened with GTKWave.
 
 ### Authorship
 
-The RTL in `unit/` was written by hand. The verification infrastructure — the shared scoreboard, the testbench conversions to it, `run_tests.sh` — and the lint configuration were developed with AI assistance (Claude).
+The RTL in `RTL/unit/` was written by hand. The verification infrastructure — the shared scoreboard, the testbench conversions to it, `run_tests.sh` — and the lint configuration were developed with AI assistance (Claude).
 
 ---
 
@@ -141,8 +141,8 @@ The RTL in `unit/` was written by hand. The verification infrastructure — the 
 ### Status
 
 - Altium schematic capture in progress — net-by-net progress in [`PCB_Project/wiring_chart.md`](PCB_Project/wiring_chart.md).
-- Bill of materials: [`mag_deck_v2_BOM.xlsx`](mag_deck_v2_BOM.xlsx) — about **$85** for one prototype at hobbyist pricing. Open items: top/bottom connector part, PCB fab cost, whether to keep the power switch.
-- Enclosure and mechanism: FreeCAD models in [`CAD/`](CAD/), mount mechanism notes in [`mount_mechanism_sketch.md`](mount_mechanism_sketch.md).
+- Bill of materials: [`BOM/mag_deck_v2_BOM.xlsx`](BOM/mag_deck_v2_BOM.xlsx) — about **$85** for one prototype at hobbyist pricing. Open items: top/bottom connector part, PCB fab cost, whether to keep the power switch.
+- Enclosure and mechanism: FreeCAD models in [`CAD/`](CAD/), mount mechanism notes in [`CAD/mount_mechanism_sketch.md`](CAD/mount_mechanism_sketch.md).
 
 ### Next steps
 
@@ -158,12 +158,8 @@ The RTL in `unit/` was written by hand. The verification infrastructure — the 
 ## Repository layout
 
 ```
-unit/                 RTL (SystemVerilog)
-testBenches/          testbenches + shared scoreboard (tb_checks.svh)
-run_tests.sh          run every testbench
-.svlint.toml          lint rules
-PCB_Project/          Altium schematic project + wiring chart
-CAD/                  FreeCAD enclosure and mechanism models
-CAD_outshell/         reference photos
-mag_deck_v2_BOM.xlsx  bill of materials
+RTL/                  SystemVerilog RTL (unit/), testbenches (testBenches/), run_tests.sh, lint config
+PCB/                  KiCad carrier board (XIAO RP2040); project libraries in PCB/lib/
+CAD/                  FreeCAD enclosure and mechanism models, mount notes, reference_photos/
+BOM/                  bill of materials (mag_deck_v2_BOM.xlsx is the retired Altium v2 BOM)
 ```
