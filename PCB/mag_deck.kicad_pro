@@ -416,7 +416,7 @@
         "uuid": "2651697f-81d0-4f58-adc4-3f037ad2df0d"
       }
     ],
-    "used_designators": "U1-4,C1-4,J1-2,R1,SW1-12,SW11\\-LB1,SW13\\-DNP1",
+    "used_designators": "",
     "variants": []
   },
   "sheets": [
@@ -431,6 +431,18 @@
     [
       "c38b2292-4959-4a3f-bf86-1b53f58160be",
       "Trigger_L"
+    ],
+    [
+      "f194f4b9-2e95-4bb2-bfe9-19a925269f30",
+      "Buttons"
+    ],
+    [
+      "10451f9a-2aec-4924-9174-e21d46f1d849",
+      "Trackpad_R"
+    ],
+    [
+      "9688bf7c-9459-4701-a87e-a7aea79f65c7",
+      "Trigger_R"
     ]
   ],
   "text_variables": {},
