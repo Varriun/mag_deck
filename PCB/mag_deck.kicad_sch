@@ -1016,8 +1016,16 @@
 		(uuid "7931bb21-f261-4212-985f-686afd9b3f6a")
 	)
 	(no_connect
+		(at 151.13 102.87)
+		(uuid "7f5b39ab-ccf9-4a07-875b-6cf3dba4d9b4")
+	)
+	(no_connect
 		(at 147.32 102.87)
 		(uuid "88ea5ebd-ecc8-4a56-9df1-38d62be21c61")
+	)
+	(no_connect
+		(at 146.05 58.42)
+		(uuid "9bde852d-1482-4f7b-86e9-d6bd1c7b4d0d")
 	)
 	(no_connect
 		(at 142.24 58.42)
@@ -1582,84 +1590,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 151.13 102.87 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "26229529-fb8a-4c31-8427-5589bc3899c4")
-		(property "Reference" "#PWR028"
-			(at 151.13 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 151.13 107.95 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 151.13 102.87 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 151.13 102.87 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 151.13 102.87 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "fdfd2821-846b-4983-baac-f8dc6fd825db")
-		)
-		(instances
-			(project "mag_deck"
-				(path "/2651697f-81d0-4f58-adc4-3f037ad2df0d"
-					(reference "#PWR028")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:+3V3")
 		(at 184.15 81.28 0)
 		(unit 1)
@@ -1940,17 +1870,6 @@
 				)
 			)
 		)
-		(property "PROD_ID" "CAP-14259"
-			(at 182.88 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Voltage" "25V"
 			(at 187.96 86.3599 0)
 			(show_name no)
@@ -2139,84 +2058,6 @@
 			(project "mag_deck"
 				(path "/2651697f-81d0-4f58-adc4-3f037ad2df0d"
 					(reference "#FLG02")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 146.05 58.42 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "f7494f9c-8769-4617-b7af-3e06ed5fba4a")
-		(property "Reference" "#PWR029"
-			(at 146.05 52.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 146.05 53.34 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 146.05 58.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 146.05 58.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 146.05 58.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "67e004b6-8bac-4315-b9da-2413dcaab47e")
-		)
-		(instances
-			(project "mag_deck"
-				(path "/2651697f-81d0-4f58-adc4-3f037ad2df0d"
-					(reference "#PWR029")
 					(unit 1)
 				)
 			)

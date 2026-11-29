@@ -1177,17 +1177,6 @@
 				)
 			)
 		)
-		(property "PROD_ID" "CAP-00810"
-			(at 92.71 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Voltage" "25V"
 			(at 96.52 91.4399 0)
 			(show_name no)

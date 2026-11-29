@@ -1692,17 +1692,6 @@
 				)
 			)
 		)
-		(property "PROD_ID" "RES-07857"
-			(at 149.86 88.646 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(pin "1"
 			(uuid "bcb7d629-11ed-440f-9c26-4ef947af2a44")
 		)
@@ -1789,17 +1778,6 @@
 				)
 			)
 		)
-		(property "PROD_ID" "RES-07857"
-			(at 162.56 88.646 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(pin "1"
 			(uuid "bdeb46dc-43cd-493c-98c9-157807f1573e")
 		)
@@ -1874,17 +1852,6 @@
 		)
 		(property "Description" "Unpolarized capacitor"
 			(at 147.32 107.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "PROD_ID" "CAP-00810"
-			(at 163.83 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
